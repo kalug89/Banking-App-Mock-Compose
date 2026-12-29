@@ -4,9 +4,7 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
-import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.performClick
 import by.alexandr7035.banking.LoginTest.LoginTestData.CREATE_PIN_TITLE
 import by.alexandr7035.banking.LoginTest.LoginTestData.SCREEN_TIMEOUT_MS
 import by.alexandr7035.banking.LoginTest.LoginTestData.VALID_EMAIL
@@ -14,6 +12,7 @@ import by.alexandr7035.banking.LoginTest.LoginTestData.VALID_PASSWORD
 import by.alexandr7035.banking.LoginTest.LoginTestData.WRONG_PASSWORD
 import by.alexandr7035.banking.LoginTest.LoginTestData.WRONG_PASSWORD_INFORMATION
 import by.alexandr7035.banking.pages.LoginPage
+import by.alexandr7035.banking.pages.OnboardingPage
 import by.alexandr7035.banking.testsetup.AppLoadingIdlingResource
 import by.alexandr7035.banking.ui.app_host.AppViewModel
 import org.junit.After
@@ -31,6 +30,7 @@ class LoginTest {
     private lateinit var appLoadingIdlingResource: AppLoadingIdlingResource
 
     val loginPage = LoginPage(composeTestRule)
+    val onboardingPage = OnboardingPage(composeTestRule)
 
     @Before
     fun setUp() {
@@ -48,8 +48,8 @@ class LoginTest {
     @Test
     fun login_with_valid_credentials_opens_create_pin_screen() {
         // Given: onboarding skipped
-        composeTestRule.onNodeWithTag("onboarding_skip").performClick()
-        composeTestRule.onNodeWithTag("onboarding_login_now").performClick()
+        onboardingPage.skipOnboarding()
+        onboardingPage.clickOnLoginNowButton()
 
         // When: user logs in with valid credentials
         loginPage.enterEmail(VALID_EMAIL)
@@ -68,8 +68,8 @@ class LoginTest {
     @Test
     fun login_with_wrong_password_shows_error() {
         // Given: onboarding skipped
-        composeTestRule.onNodeWithTag("onboarding_skip").performClick()
-        composeTestRule.onNodeWithTag("onboarding_login_now").performClick()
+        onboardingPage.skipOnboarding()
+        onboardingPage.clickOnLoginNowButton()
 
         // When: user logs in with wrong password
         loginPage.enterEmail(VALID_EMAIL)
